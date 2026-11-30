@@ -82,7 +82,7 @@ Trace the message through the pipeline, in order:
     grep 'Spawning session' logs/nanoclaw.log | tail -5
     docker ps --filter label=nanoclaw-install --format '{{.Names}} {{.Status}}'
     ```
-    `stopped` is normal between messages — the sweep restarts the container when due messages arrive. If nothing spawns at all, see [Container won't spawn](#container-wont-spawn) below.
+    `stopped` is normal between messages — the sweep restarts the container when due messages arrive. If nothing spawns at all, see [Container won't spawn](#container-won%E2%80%99t-spawn) below.
   </Step>
   <Step title="Did the agent produce a reply?">
     Inspect the session DBs (`inbound.db` / `outbound.db` under `data/v2-sessions/<group>/<session>/`). The `/debug` skill walks you through the exact queries. A `Container exited non-zero` warning in the host log carries the exit `code` and a `stderrTail` — the last ~10 lines of container stderr — which is where a boot failure usually shows. A session that ends without a failure, or whose container died after starting, logs `Session ended` at info level (with the `exitCode` when it is known); any other failure logs `Session failed` at error level with a `kind` and whether it is `retryable`.
